@@ -1,0 +1,16 @@
+OT3Bot
+Licensed under the PolyForm Noncommercial License 1.0.0 (LICENSE.md), for noncommercial use only.
+
+Required Notice: Copyright 2026 Synthetify Labs spółka z ograniczoną odpowiedzialnością.
+Required Notice: For a commercial license, contact licenses@openbot.run.
+
+Third-party code in this repository:
+- OpenBot mobile app (https://github.com/openbot-hub/openbot): theme tokens, icons, shell components,
+  chat text styles, streaming and motion code, dependency patches. PolyForm Noncommercial 1.0.0,
+  see third_party/OPENBOT-LICENSE.md and third_party/OPENBOT-NOTICE.txt.
+- Threebot (https://github.com/swk-tools/threebot): the gateway and T3 RPC client logic ported in
+  src/features/gateway/t3-rpc.ts and src/features/chat/model/transcript.ts. MIT,
+  Copyright (c) 2026 Threebot contributors, see third_party/THREEBOT-LICENSE.txt.
+- BlurView 3.1.0 (https://github.com/Dimezis/BlurView), vendored in vendor/blurview. Apache 2.0,
+  see vendor/blurview/LICENSE.md.
+- Inter font (assets/fonts). SIL Open Font License 1.1, see third_party/INTER-OFL.txt.

@@ -1,0 +1,40 @@
+name: Set up OT3Bot build tools
+description: Bun, JDK 17 and 21, and the Android SDK packages React Native 0.88 builds with.
+inputs:
+  android:
+    description: Also install the Android SDK packages
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: 1.4.5
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - name: Install dependencies (applies patches/)
+      shell: bash
+      run: bun install --frozen-lockfile
+    - if: inputs.android == 'true'
+      uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: |
+          17
+          21
+    - if: inputs.android == 'true'
+      name: Let Gradle find both JDKs (React Native's Gradle plugin compiles with 17)
+      shell: bash
+      run: |
+        mkdir -p ~/.gradle
+        echo "org.gradle.java.installations.fromEnv=JAVA_HOME_17_X64,JAVA_HOME_21_X64" >> ~/.gradle/gradle.properties
+    - if: inputs.android == 'true'
+      uses: gradle/actions/setup-gradle@v4
+    - if: inputs.android == 'true'
+      name: Android SDK packages
+      shell: bash
+      run: |
+        yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+        "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+          "platforms;android-37.0" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1" > /dev/null

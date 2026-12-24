@@ -1,0 +1,10 @@
+node_modules/
+android/
+ios/
+.expo/
+dist/
+*.apk
+expo-env.d.ts
+*.tsbuildinfo
+build/
+.gradle/

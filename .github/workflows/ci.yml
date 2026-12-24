@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  EXPO_NO_TELEMETRY: "1"
+
+jobs:
+  check:
+    name: Typecheck and JS bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Typecheck
+        run: bun run typecheck
+      - name: Version matches between package.json and app.json
+        run: node scripts/check-version.mjs
+      - name: Bundle the app's JavaScript for Android
+        run: bun run bundle
+
+  android:
+    name: Android APK
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          android: "true"
+      - name: Generate the Android project
+        run: bun run prebuild
+      - name: Build the APK (arm64-v8a, debug-signed)
+        run: bun run android:apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OT3Bot-${{ github.sha }}-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 14

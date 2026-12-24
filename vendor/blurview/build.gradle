@@ -1,0 +1,17 @@
+// BlurView 3.1.0 by Dmitry Saviuk (Apache 2.0), vendored from github.com/Dimezis/BlurView because
+// JitPack, where expo-blur expects it, is not reachable from the build machine.
+apply plugin: 'com.android.library'
+
+android {
+    compileSdkVersion 36
+    namespace "com.eightbitlab.blurview"
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    defaultConfig { minSdkVersion 24 }
+}
+
+dependencies {
+    implementation 'androidx.annotation:annotation:1.9.1'
+}
